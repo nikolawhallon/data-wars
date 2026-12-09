@@ -2,7 +2,7 @@ name: Deploy server
 
 on:
   push:
-    branches: [multiplayer]  # Deploy to staging, TODO: switch back to main when merging
+    branches: [main]  # Deploy to staging
   release:
     types: [published]  # Deploy to production
   workflow_dispatch:
