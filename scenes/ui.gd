@@ -1,10 +1,15 @@
 extends CanvasLayer
 
+var muted_texture := preload("res://assets/muted.png")
+var unmuted_texture := preload("res://assets/unmuted.png")
 
 func connect_signals(teams):
 	print("Connecting team data/minerals/clicks update signals to the UI")
 	
 	assert(len(teams) == 2)
+
+	$BottomMarginContainer/HBoxContainer/Team1/Transcript.text = ""
+	$BottomMarginContainer/HBoxContainer/Team2/Transcript.text = ""
 
 	var inverted_team = null
 	var non_inverted_team = null
@@ -48,6 +53,27 @@ func _on_non_inverted_team_clicks_updated(value) -> void:
 
 func _on_inverted_team_clicks_updated(value) -> void:
 	$RightMarginContainer/VBoxContainer/InvertedTeam/ClicksLabel.text = str(value)
+
+func set_muted(muted):
+	if muted:
+		$LeftMarginContainer/VBoxContainer/HBoxContainer/MuteIcon.texture = muted_texture
+	else:
+		$LeftMarginContainer/VBoxContainer/HBoxContainer/MuteIcon.texture = unmuted_texture
+
+func append_transcript(inverted, role, content):
+	var number = 2 if inverted else 1
+	var label = get_node("BottomMarginContainer/HBoxContainer/Team%d/Transcript" % number)
+
+	var speaker = "T%d" % number
+	if role == "assistant":
+		speaker = "DG%d" % number
+
+	if label.text != "":
+		label.text += "\n\n"
+	label.text += speaker + ":\n" + content
+
+	label.lines_skipped = 0
+	label.lines_skipped = max(0, label.get_line_count() - label.get_visible_line_count())
 
 func show_game_over(won):
 	if won:

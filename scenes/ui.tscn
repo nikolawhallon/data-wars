@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://bkfl07atfh152" path="res://assets/text_box.png" id="7_p7vwb"]
 [ext_resource type="Shader" uid="uid://cam3gov4sm1q1" path="res://scenes/shaders/darken.gdshader" id="8_k2mfa"]
 [ext_resource type="PackedScene" uid="uid://cn0ioholkgnb2" path="res://scenes/label_8.tscn" id="9_m4xqe"]
+[ext_resource type="Texture2D" uid="uid://c5rne0i4cl2q1" path="res://assets/unmuted.png" id="10_h3wpd"]
+[ext_resource type="LabelSettings" uid="uid://c6l2kjaqhfhq1" path="res://resources/label_8.tres" id="11_q8n4t"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k2mfa"]
 shader = ExtResource("8_k2mfa")
@@ -47,6 +49,19 @@ texture = ExtResource("6_r2nq4")
 layout_mode = 2
 text = "0"
 label_settings = ExtResource("2_yev5y")
+
+[node name="MuteIcon" type="TextureRect" parent="LeftMarginContainer/VBoxContainer/HBoxContainer" unique_id=1427093318]
+layout_mode = 2
+texture = ExtResource("10_h3wpd")
+
+[node name="HotKeyLabel" type="Label" parent="LeftMarginContainer/VBoxContainer" unique_id=1738650422]
+layout_mode = 2
+text = "[M]      MUTE/UNMUTE
+[R]      RECONNECT
+[Z]      ZOOM
+[L]      LEAVE
+[ARROWS] SCROLL"
+label_settings = ExtResource("11_q8n4t")
 
 [node name="RightMarginContainer" type="MarginContainer" parent="." unique_id=1919266561]
 anchors_preset = 1
